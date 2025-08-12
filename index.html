@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubble Planets - Standards Alignment</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 10px;
+        }
+        .selector-container {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #34495e;
+            font-size: 18px;
+        }
+        select {
+            padding: 12px 20px;
+            font-size: 16px;
+            border: 2px solid #e74c3c;
+            border-radius: 5px;
+            background-color: white;
+            min-width: 300px;
+            cursor: pointer;
+        }
+        select:focus {
+            outline: none;
+            border-color: #c0392b;
+            box-shadow: 0 0 5px rgba(231, 76, 60, 0.3);
+        }
+        .standards-content {
+            margin-top: 30px;
+            padding: 25px;
+            background-color: #fdf2f2;
+            border-left: 5px solid #e74c3c;
+            border-radius: 5px;
+            min-height: 200px;
+        }
+        .standard-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .standard-code {
+            font-weight: bold;
+            color: #c0392b;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        .standard-text {
+            color: #2c3e50;
+            line-height: 1.5;
+        }
+        .activity-note {
+            background-color: #fff3e0;
+            border: 1px solid #ff9800;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-style: italic;
+            color: #e65100;
+        }
+        .loading {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            padding: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bubble Planets - Standards Alignment</h1>
+        
+        <div class="activity-note">
+            <strong>Activity Overview:</strong> Students use water bottle experiments to explore why gravitational differentiation occurs on planetary scales but not in small systems. Through observing bubble formation in free fall, they discover how scale determines which forces dominate - connecting Earth's formation to fundamental physics principles.
+        </div>
+
+        <div class="selector-container">
+            <label for="stateSelect">Select Your State Standards:</label>
+            <select id="stateSelect" onchange="showStandards()">
+                <option value="">Choose a state...</option>
+                <option value="ngss">Next Generation Science Standards (NGSS)</option>
+                <option value="alabama">Alabama</option>
+                <option value="california">California</option>
+                <option value="colorado">Colorado</option>
+                <option value="florida">Florida</option>
+                <option value="georgia">Georgia</option>
+                <option value="mississippi">Mississippi</option>
+                <option value="north_carolina">North Carolina</option>
+                <option value="ohio">Ohio</option>
+                <option value="pennsylvania">Pennsylvania (STEELS)</option>
+                <option value="texas">Texas (TEKS)</option>
+                <option value="virginia">Virginia</option>
+            </select>
+        </div>
+
+        <div id="standardsContent" class="standards-content">
+            <div class="loading">Select a state to view aligned standards</div>
+        </div>
+    </div>
+
+    <script>
+        const standardsData = {
+            ngss: [
+                {
+                    code: "5-ESS1-1",
+                    text: "Develop a model using an example to describe ways the geosphere, biosphere, hydrosphere, and/or atmosphere interact."
+                },
+                {
+                    code: "MS-ESS1-2",
+                    text: "Analyze and interpret data to determine scale properties of objects in the solar system."
+                },
+                {
+                    code: "MS-ESS1-3", 
+                    text: "Analyze data and information to provide evidence for phenomena that occur due to the collision of objects in the solar system."
+                },
+                {
+                    code: "HS-ESS1-6",
+                    text: "Apply scientific reasoning and evidence from ancient Earth materials, meteorites, and other planetary surfaces to construct an account of Earth's formation and early history."
+                }
+            ],
+            alabama: [
+                {
+                    code: "9-12.1",
+                    text: "Analyze the geosphere, atmosphere, hydrosphere, and biosphere as a complex environmental system with limited resources."
+                },
+                {
+                    code: "9-12.2", 
+                    text: "Evaluate how scale, proportion, and quantity affect the structure and function of objects, organisms, and systems."
+                },
+                {
+                    code: "9-12.3",
+                    text: "Construct explanations of how Earth's systems interact through the transfer of energy and cycling of matter."
+                }
+            ],
+            california: [
+                {
+                    code: "HS-ESS1-6",
+                    text: "Apply scientific reasoning and evidence from ancient Earth materials, meteorites, and other planetary surfaces to construct an account of Earth's formation and early history."
+                },
+                {
+                    code: "Earth Science 1a",
+                    text: "Students know Earth's formation and early history, including the formation of Earth's layered structure."
+                },
+                {
+                    code: "Earth Science 1b", 
+                    text: "Students know how radioactive decay has determined the age of Earth, meteorites, and other objects."
+                }
+            ],
+            colorado: [
+                {
+                    code: "SC.HS.1.1",
+                    text: "The universe contains observable patterns that provide evidence for the laws that govern it."
+                },
+                {
+                    code: "SC.HS.1.2",
+                    text: "The history of the universe, solar system, and Earth can be inferred from evidence left from past events."
+                },
+                {
+                    code: "SC.HS.2.2",
+                    text: "The size and scale of the universe, solar system, and Earth can be described using models."
+                }
+            ],
+            florida: [
+                {
+                    code: "SC.912.E.5.1",
+                    text: "Cite evidence used to develop and verify the scientific theory of the Big Bang and stellar evolution."
+                },
+                {
+                    code: "SC.912.E.5.4",
+                    text: "Explain the formation of Earth's internal structure and the subsequent formation of the hydrosphere and atmosphere."
+                },
+                {
+                    code: "SC.912.P.12.2",
+                    text: "Analyze the motion of an object in terms of its position, velocity, and acceleration as functions of time."
+                }
+            ],
+            georgia: [
+                {
+                    code: "SES1.a",
+                    text: "Relate the nature and steepness of slopes to the materials on Earth's surface (e.g., soil, gravel, rock) and the type and amount of precipitation."
+                },
+                {
+                    code: "SES1.b", 
+                    text: "Explain how the composition and structure of Earth and other objects in the solar system formed through accretion, differentiation, and other processes."
+                },
+                {
+                    code: "SES6.a",
+                    text: "Relate the structure of the atom to the organization of the periodic table and the components of Earth materials."
+                }
+            ],
+            mississippi: [
+                {
+                    code: "E.8A.1",
+                    text: "Develop and use models to explain how Earth's internal structure controls geological processes and surface features."
+                },
+                {
+                    code: "E.8A.2",
+                    text: "Analyze the role of gravity in natural phenomena (including tidal forces, formation of solar systems, and orbital mechanics)."
+                },
+                {
+                    code: "E.8B.1",
+                    text: "Use models to explain how density differences and convection in Earth's interior drive plate tectonics."
+                }
+            ],
+            north_carolina: [
+                {
+                    code: "EEn.1.1.1",
+                    text: "Explain the Earth's role as a body in space and its interactions with other bodies in space."
+                },
+                {
+                    code: "EEn.2.1.1",
+                    text: "Explain how processes and forces affect the lithosphere."
+                },
+                {
+                    code: "EEn.1.1.4",
+                    text: "Explain how the Sun produces energy which is transferred to the Earth by radiation."
+                }
+            ],
+            ohio: [
+                {
+                    code: "ES.1",
+                    text: "The universe is vast and contains structures of very different size and age relationships."
+                },
+                {
+                    code: "ES.2", 
+                    text: "The solar system formed from a nebula approximately 4.6 billion years ago."
+                },
+                {
+                    code: "ES.7",
+                    text: "Earth is layered with a lithosphere; hot, convecting mantle; and dense metallic core."
+                }
+            ],
+            pennsylvania: [
+                {
+                    code: "3.4.10-12.A",
+                    text: "Relate acceleration to change in velocity over time and infer that when the acceleration of an object is zero, the velocity is constant."
+                },
+                {
+                    code: "3.5.10-12.A", 
+                    text: "Describe concepts about the structure and formation of the universe and the objects within it."
+                },
+                {
+                    code: "3.5.10-12.B",
+                    text: "Explain how the rock cycle, plate tectonics, and radioactive decay relate to Earth's geological history."
+                }
+            ],
+            texas: [
+                {
+                    code: "112.36.c.14A",
+                    text: "Analyze the characteristics of objects in our solar system that allow life to exist such as the proximity of the Sun, presence of water, and composition of the atmosphere."
+                },
+                {
+                    code: "112.36.c.11A",
+                    text: "Analyze the formation of the solar system including the role of gravity, nuclear fusion, and accretion disk."
+                },
+                {
+                    code: "112.36.c.7A",
+                    text: "Evaluate relative dating methods using original horizontality, rock superposition, lateral continuity, cross-cutting relationships, unconformities, index fossils, and biozones."
+                }
+            ],
+            virginia: [
+                {
+                    code: "ES.1",
+                    text: "The student will investigate and understand how to work safely in Earth science environments and use appropriate tools."
+                },
+                {
+                    code: "ES.2",
+                    text: "The student will investigate and understand that the solar system is a small part of the universe."
+                },
+                {
+                    code: "ES.3", 
+                    text: "The student will investigate and understand the characteristics of Earth and the solar system."
+                }
+            ]
+        };
+
+        function showStandards() {
+            const select = document.getElementById('stateSelect');
+            const content = document.getElementById('standardsContent');
+            const selectedState = select.value;
+
+            if (!selectedState) {
+                content.innerHTML = '<div class="loading">Select a state to view aligned standards</div>';
+                return;
+            }
+
+            const standards = standardsData[selectedState];
+            let html = `<h3>${select.options[select.selectedIndex].text} - Aligned Standards</h3>`;
+
+            standards.forEach(standard => {
+                html += `
+                    <div class="standard-item">
+                        <div class="standard-code">${standard.code}</div>
+                        <div class="standard-text">${standard.text}</div>
+                    </div>
+                `;
+            });
+
+            content.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
